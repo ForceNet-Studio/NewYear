@@ -95,27 +95,36 @@
   animateSnow();
   addEventListener("resize",resetSnow);
 
-  // Intro sequence
-  const intro=document.getElementById("intro");
-  const videoScreen=document.getElementById("video-screen");
-  const title=document.getElementById("main-title");
-  const greeting=document.getElementById("greeting");
-  const player=document.getElementById("player");
-  const videoPath=document.body.dataset.video || "videos/video1.mp4";
+  // Single-video page. Start fetching the MP4 immediately, while the intro runs.
+  const intro = document.getElementById("intro");
+  const videoScreen = document.getElementById("video-screen");
+  const title = document.getElementById("main-title");
+  const greeting = document.getElementById("greeting");
+  const player = document.getElementById("player");
 
-  if (reduceMotion) {
+  // Relative URL works both from the GitHub Pages project path and locally.
+  player.src = new URL("videos/video1.mp4", document.baseURI).href;
+  player.preload = "auto";
+  player.load();
+
+  player.addEventListener("error", () => {
+    console.error("Не удалось загрузить видео:", player.error);
+  });
+  player.addEventListener("loadedmetadata", () => {
+    console.info("Метаданные видео загружены:", player.duration);
+  });
+
+  function showVideo() {
     intro.classList.remove("active");
     videoScreen.classList.add("active");
-    player.src=videoPath;
+  }
+
+  if (reduceMotion) {
+    showVideo();
   } else {
-    setTimeout(()=>{ title.style.opacity="0"; },4500);
-    setTimeout(()=>{ greeting.classList.add("show"); },5200);
-    setTimeout(()=>{ greeting.classList.remove("show"); },10500);
-    setTimeout(()=>{ intro.classList.remove("active"); },11500);
-    setTimeout(()=>{
-      player.src=videoPath;
-      player.load();
-      videoScreen.classList.add("active");
-    },13000);
+    setTimeout(() => { title.style.opacity = "0"; }, 4500);
+    setTimeout(() => { greeting.classList.add("show"); }, 5200);
+    setTimeout(() => { greeting.classList.remove("show"); }, 10500);
+    setTimeout(showVideo, 13000);
   }
 })();
