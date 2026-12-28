@@ -95,28 +95,40 @@
   animateSnow();
   addEventListener("resize",resetSnow);
 
-  // Single-video page. Start fetching the MP4 immediately, while the intro runs.
+  // Single-video page: the MP4 source is declared in HTML.
+  // Load it after the video screen becomes visible for better mobile-browser compatibility.
   const intro = document.getElementById("intro");
   const videoScreen = document.getElementById("video-screen");
   const title = document.getElementById("main-title");
   const greeting = document.getElementById("greeting");
   const player = document.getElementById("player");
 
-  // Relative URL works both from the GitHub Pages project path and locally.
-  player.src = new URL("videos/video1.mp4", document.baseURI).href;
   player.preload = "auto";
-  player.load();
 
-  player.addEventListener("error", () => {
-    console.error("Не удалось загрузить видео:", player.error);
-  });
   player.addEventListener("loadedmetadata", () => {
     console.info("Метаданные видео загружены:", player.duration);
+  });
+
+  player.addEventListener("canplay", () => {
+    console.info("Видео готово к воспроизведению");
+  });
+
+  player.addEventListener("error", () => {
+    const error = player.error;
+    console.error("Ошибка видео:", error ? {
+      code: error.code,
+      message: error.message
+    } : "Неизвестная ошибка");
   });
 
   function showVideo() {
     intro.classList.remove("active");
     videoScreen.classList.add("active");
+
+    // Start/restart the request only after the player is revealed.
+    window.setTimeout(() => {
+      player.load();
+    }, 250);
   }
 
   if (reduceMotion) {
