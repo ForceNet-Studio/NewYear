@@ -1,34 +1,39 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#050817">
-  <meta name="description" content="Новогоднее поздравление">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071522">
   <title>С Новым годом!</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body data-video="videos/video1.mp4">
-  <canvas id="fireworks" aria-hidden="true"></canvas>
+<body>
+  <div class="glow glow-one"></div>
+  <div class="glow glow-two"></div>
   <canvas id="snow" aria-hidden="true"></canvas>
-  <main id="content">
-    <section id="intro" class="screen active">
-      <div class="intro-glow"></div>
-      <h1 id="main-title">С Новым годом!</h1>
-      <p class="subtitle" id="greeting">Пусть новый год принесёт радость, положительные эмоции. Желаю здоровья, счастья, исполнения желаний и успехов во всех начинаниях!</p>
-    </section>
-    <section id="video-screen" class="screen">
-      <div class="video-container">
-        <div class="video-heading">С Новым годом!</div>
-        <div class="video-frame">
-          <video id="player" controls playsinline webkit-playsinline preload="auto">
-            <source src="videos/video1.mp4" type="video/mp4">
-            Ваш браузер не поддерживает воспроизведение видео.
-          </video>
+
+  <main class="page">
+    <header class="header">
+      <p class="eyebrow">✨ Пусть сбудутся мечты ✨</p>
+      <h1>С Новым годом!</h1>
+      <p class="subtitle">Пусть новый год принесёт радость, тепло и волшебство</p>
+    </header>
+
+    <section class="video-section" aria-label="Новогоднее видео">
+      <div class="video-frame">
+        <video id="greeting-video" controls playsinline preload="metadata" poster="">
+          <source src="video.mp4" type="video/mp4">
+          Ваш браузер не поддерживает воспроизведение видео.
+        </video>
+        <div class="video-hint" id="video-hint">
+          <span class="play-mark">▶</span>
+          <span>Добавьте свой ролик: <b>video.mp4</b></span>
         </div>
-        <div class="video-footer">С новым годом!</div>
       </div>
+      <p class="caption">С теплом и самыми добрыми пожеланиями ❤️</p>
     </section>
+
+    <footer>С любовью и праздничным настроением · 2027</footer>
   </main>
   <script src="script.js"></script>
 </body>
